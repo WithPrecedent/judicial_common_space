@@ -339,7 +339,7 @@ And, although my contributions to the JCS project are relatively minor, feel fre
 @software{yung_judicial_common_space,
   author  = {Yung, Corey Rayburn},
   title   = {judicial_common_space: Judicial Common Space scores for every Article III appointment},
-  version = {0.1.0},
+  version = {0.1.1},
   year    = {2026},
   url     = {https://github.com/WithPrecedent/judicial_common_space},
   license = {Apache-2.0}

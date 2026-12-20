@@ -6,6 +6,8 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+## 0.1.1 - 2026-12-19
+
 * Compared Boyd's score of a judge appointed to a district court more than
   once with the judge's last appointment, which is the one Boyd scores
   (James Allred's of 1949 and John Feikens's of 1970), instead of the first,

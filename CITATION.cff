@@ -12,8 +12,8 @@ authors:
     family-names: Yung
     email: coreyrayburnyung@gmail.com
     orcid: "https://orcid.org/0000-0001-6524-9956"
-version: 0.1.0
-date-released: 2026-10-22
+version: 0.1.1
+date-released: 2026-12-19
 license: Apache-2.0
 repository-code: "https://github.com/WithPrecedent/judicial_common_space"
 url: "https://WithPrecedent.github.io/judicial_common_space"
