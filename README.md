@@ -75,10 +75,10 @@ Congress):
 | Check | Published | Found | Same (within 0.0005) | Same or within 0.02 | Correlation |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Circuit judges (JCS 2024) | 705 | 703 | 88.3% | 96.9% | 0.998 |
-| District judges (Boyd) | 2,615 | 2,615 | 83.6% | 95.4% | 0.998 |
+| District judges (Boyd) | 2,615 | 2,615 | 83.5% | 95.5% | 0.998 |
 | Justice-terms (JCS 2024) | 782 | 782 | 24.9% | 99.4% | 1.000 |
 
-With `--senators date`, the district judges match Boyd's scores 99.2% of the
+With `--senators date`, the district judges match Boyd's scores 99.3% of the
 time (within 0.02) and the circuit judges match the JCS scores 93.2% of the
 time, so the two published sources count senators differently.
 
@@ -100,7 +100,7 @@ than 0.05.
 
 These are every judge and justice whose computed score differs from the
 published one by more than 0.05, with the default settings. (The 689 other
-circuit judges, 2,529 district judges, and 780 justice-terms are within 0.05
+circuit judges, 2,530 district judges, and 780 justice-terms are within 0.05
 of the published scores.)
 
 ### Circuit judges and Epstein et al.
@@ -108,7 +108,7 @@ of the published scores.)
 | Judge | Circuit | Published | Computed | Why |
 | --- | ---: | ---: | ---: | --- |
 | Giles Rich | Fed. | 0.692 | 0.281 | Eisenhower appointed him to the Court of Customs and Patent Appeals, whose judges were moved to the new Federal Circuit in 1982. The published score is Reagan's, as if he were appointed then; the computed one is Eisenhower's. |
-| John Nalbandian | 6th | 0.648 | 0.371 | The computed score is Ohio's Rob Portman's (Nalbandian practiced in Cincinnati, and Wikipedia gives Ohio as his duty station). The published one matches no Ohio senator and is the same as the two Florida judges' of 2019. |
+| John Nalbandian | 6th | 0.648 | 0.371 | The computed score is Ohio's Rob Portman's (Nalbandian practiced in Cincinnati, and Wikipedia gives Ohio as his duty station). The published one matches no Ohio senator. It is the published score of the Sixth Circuit's two Kentucky judges of 2017, Amul Thapar and John K. Bush (the mean of Mitch McConnell's and Rand Paul's, from an older Voteview file), so the published file seems to place him in Kentucky. |
 | Richard Cudahy | 7th | −0.333 | −0.583 | The published score is Illinois's Adlai Stevenson III's. Cudahy's career and duty station were in Wisconsin. |
 | Stephen Trott | 9th | 0.590 | 0.352 | The published score is Idaho's two senators', where Trott later sat. He came from California. |
 | Jay Bybee | 9th | 0.693 | 0.508 | The published score is George W. Bush's. Bybee taught in Nevada, which is also his duty station, and Nevada's John Ensign was a Republican. |
@@ -120,15 +120,18 @@ of the published scores.)
 | John Hartigan | 1st | −0.299 | −0.391 | The published score is the mean of the two senators who held Rhode Island's seats when he was nominated. The computed one counts all four who sat in that Congress (`--senators date` gives the published score). |
 | H. Nathan Swaim | 7th | −0.447 | −0.374 | The published score is Illinois's two senators'. He came from Indiana, whose senators were Republicans, so the computed score is Truman's. |
 | Cindy Chung | 3rd | −0.313 | −0.245 | The published score is Bob Casey's alone; John Fetterman, who joined the Senate in 2023, was apparently not in the file it was made from. |
-| Carl McGowan | D.C. | −0.405 | −0.472 | The published score matches no senators; the computed one is Kennedy's, as for other D.C. Circuit judges. |
+| Carl McGowan | D.C. | −0.405 | −0.472 | The published score is the mean of Kennedy's and Lyndon Johnson's, though Kennedy nominated him and the Senate confirmed him early in 1963. The computed one is Kennedy's, as for the other D.C. Circuit judges. |
 
 ### District judges and Boyd
 
-75 of the 86 district judges who differ by more than 0.05 differ only
+75 of the 85 district judges who differ by more than 0.05 differ only
 because of how senators are counted. By default, the score counts every
 senator who sat in the Congress of the nomination; Boyd counts the senators
-who held the seats on the day, as `--senators date` does, which gives every
-one of these judges Boyd's score:
+who held the seats on the day, as `--senators date` does. That gives 50 of
+these judges Boyd's score, and the other 25 (California's of 2021–2024 and
+Massachusetts's of 2014) a score within 0.011 of it, because the scores of
+their senators who are still serving have drifted since Boyd's file was
+made:
 
 | State | Nominated | Judges | Boyd | Computed | Senators counted who did not hold the seats that day |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -163,7 +166,7 @@ one of these judges Boyd's score:
 | Texas | 1993–1994 | 7 | −0.438 | −0.117 | Bob Krueger (left in June 1993), so Boyd has Clinton's score |
 | Washington | 1939–1940 | 2 | −0.149 | −0.243 | Monrad Wallgren (joined in December 1940) |
 
-The other 11 differ for reasons that seem to lie in Boyd's file:
+The other 10 differ for reasons that seem to lie in Boyd's file:
 
 | Judges | Boyd | Computed | Why |
 | --- | ---: | ---: | --- |
@@ -172,7 +175,12 @@ The other 11 differ for reasons that seem to lie in Boyd's file:
 | Cyrus Tavares (Hawaii, 1961) | 0.281 | 0.165 | Boyd gives Eisenhower's score, leaving out Hiram Fong, a Republican. |
 | Leonard Stark (Delaware, 2010) | −0.353 | −0.281 | Boyd's score is the mean of Ted Kaufman's and Joe Biden's, who had left the Senate to be vice president. |
 | Edmond Chang (Illinois, 2010) | −0.345 | −0.403 | Boyd leaves out Roland Burris, who held a seat until November 2010. |
-| James Allred (Texas, 1939) | −0.219 | −0.275 | Unexplained: Boyd's score matches no Texas senators. |
+
+Boyd's file has one score for each judge. For a judge appointed to a
+district court more than once, it is the score of the last appointment, so
+the check compares it with that one: James Allred's is Truman's appointment
+of 1949 (Texas's Tom Connally and Lyndon Johnson), not Roosevelt's of 1939,
+and John Feikens's is Nixon's of 1970, not Eisenhower's of 1960.
 
 ### Justices and Epstein et al.
 
@@ -202,7 +210,7 @@ earlier work that used them. It is off by default because:
   by the Congress), so taking both mixes their rules: with either setting of
   `--senators`, one of them is overruled.
 * Some of the published scores that it would take look like slips, such as
-  John Nalbandian's, Morris Arnold's, James Connell's, and the six New York
+  Carl McGowan's, Morris Arnold's, James Connell's, and the six New York
   and Kentucky judges'.
 * Only judges in the published files can be replaced, so judges appointed in
   the same circumstances can end up with scores made by different rules.

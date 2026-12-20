@@ -6,6 +6,14 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+* Compared Boyd's score of a judge appointed to a district court more than
+  once with the judge's last appointment, which is the one Boyd scores
+  (James Allred's of 1949 and John Feikens's of 1970), instead of the first,
+  and gave that appointment the published score with `--use-published`
+* Corrected the README's explanations of James Allred's, John Nalbandian's,
+  and Carl McGowan's published scores and of what `--senators date` changes,
+  and updated its counts
+
 ## 0.1.0 - 2026-10-22
 
 * Computed the Judicial Common Space score of every appointment of a federal

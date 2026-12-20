@@ -60,6 +60,32 @@ def test_district_judges() -> None:
     assert check['agreement'].tolist() == ['different', 'not found']
 
 
+def test_district_judges_use_the_last_appointment() -> None:
+    """Checks that Boyd's one score goes with a judge's last appointment.
+
+    Judge Poe was appointed to the same court twice, as James Allred was,
+    and the published score is that of the second appointment.
+
+    """
+    scored = pd.concat([_scored(), pd.DataFrame({
+        'nid': [3], 'judge': ['Poe, Edgar'],
+        'court_type': ['U.S. District Court'],
+        'court': ['U.S. District Court for the District of Maryland'],
+        'circuit': [None], 'sequence': [2], 'reassigned': [False],
+        'jcs': [0.25], **{column: [''] for column in verify._DETAILS}})],
+        ignore_index = True)
+    published = pd.DataFrame({
+        'nid': [3], 'judgename': ['Poe, Edgar'], 'ideology_score': [0.25]})
+    check = verify.district_judges(scored, published)
+    assert check['agreement'].tolist() == ['same']
+    # Where the published score differs, the last appointment gets it.
+    district = pd.DataFrame({
+        'nid': [3], 'published': [0.4], 'difference': [-0.15]})
+    replaced, _ = verify.use_published(
+        scored, pd.DataFrame(), {'district_judges': district})
+    assert replaced['jcs'].tolist() == [-0.35, 0.3, 0.1, 0.4]
+
+
 def test_justices() -> None:
     terms = pd.DataFrame({
         'term': [2020], 'justiceName': ['ACBarrett'], 'judge': ['Barrett'],

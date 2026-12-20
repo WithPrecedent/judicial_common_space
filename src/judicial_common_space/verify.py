@@ -95,8 +95,12 @@ def district_judges(
     """Compares the scores of district judges.
 
     A judge who was appointed to more than one district court has one score
-    in the published file, which is compared with that of the judge's first
-    appointment to a district court.
+    in the published file, which is compared with that of the judge's last
+    appointment to a district court. That is the one Boyd scores: James
+    Allred, appointed by Roosevelt in 1939 and again by Truman in 1949, and
+    John Feikens, appointed by Eisenhower in 1960 and again by Nixon in
+    1970, have the scores of their second appointments, and the other judges
+    with more than one appointment have the same score for each.
 
     Args:
         scored: the scores of the appointments (see `scores.appointments`).
@@ -117,7 +121,7 @@ def district_judges(
     for record in published.to_dict('records'):
         nid = pd.to_numeric(record['nid'], errors = 'coerce')
         nid = None if pd.isna(nid) else int(nid)
-        mine = district[district['nid'] == nid].head(1)
+        mine = district[district['nid'] == nid].tail(1)
         rows.append({
             'name': record['judgename'], 'nid': nid,
             'court': mine['court'].iloc[0] if len(mine) else None,
@@ -272,7 +276,7 @@ def use_published(
             (scored['court_type'] == 'U.S. District Court')
             & ~scored['reassigned'].astype(bool)
             & (scored['nid'] == row['nid'])]
-        rows = district.sort_values('sequence').index[:1]
+        rows = district.sort_values('sequence').index[-1:]
         _replace(scored, rows, row['published'], 'Boyd')
     for row in large('justices').to_dict('records'):
         rows = terms.index[
